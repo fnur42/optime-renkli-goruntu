@@ -1,7 +1,5 @@
 # Renkli görüntülerde palet optimizasyonu
 
-Optimizasyon dersi. Ara sınavda tek bir renkli görüntünün sekiz renge nasıl indirildiğini ve bir palet rengini değiştirmenin hatayı nasıl etkilediğini göster.
-
 ## İlk çalıştırma
 
 Depoyu indirip bu `python` klasöründe PowerShell aç. Python 3.12 ile:
@@ -30,23 +28,12 @@ Asıl dosyada aday renk zaten palette varsa değişiklik yapılmaz. Bir piksel, 
 
 CIEDE2000 (ΔE00), orijinal ve oluşturulan görüntü arasındaki renk farkını ölçer. Küçük değer daha iyi. Kodun kabul kararı için kullandığı maliyet ise kare Lab mesafesidir. İkisi farklı ölçüler olduğu için maliyetin düşmesi, her ΔE00 ölçümünün mutlaka düşeceği anlamına gelmez.
 
-## Ara sınavda nasıl gösterebilirsin?
-
-1. `ornek_karsilastirma.png` dosyasında orijinal fotoğrafı ve sekiz renkli çıktıları aç. Optimizasyonda karar verdiğimiz şey, palete hangi sekiz rengin gireceği.
-2. `paleti_iyilestir` fonksiyonunda bir aday rengi denediğimiz ve maliyet azalırsa değişikliği tuttuğumuz satırları göster. Kahve örneğinde kenar ağırlıklı arama 160 tekliften birini kabul etti: `#c27e4d` yerine `#c27e51`. Aramanın kendi maliyeti 83,45'ten 82,93'e indi.
-3. `kosular.csv` dosyasında kahve görüntüsünün iki arama sonucunu karşılaştır. Kenardaki renk hatası 6,166'dan 6,147'ye inerken tüm görüntüdeki hata 4,899'dan 4,938'e çıktı. Kenarlara daha çok önem vermenin bedelini bu iki sayıyla anlatabilirsin.
-
 ## Diğer çalıştırmalar
 
 ```powershell
 .\.venv\Scripts\python.exe .\renkli_goruntu.py --gorsel ".\fotograf.png" --renk 16 --cikti benim_fotografim
 .\.venv\Scripts\python.exe .\renkli_goruntu.py --pilot --cikti benim_pilotum
 ```
-
-Pilot: dört örnek görüntü, 8 ve 16 renk, üç tohum. Örnek görseli ve gerçek kayıtları [sonuclar/pilot](sonuclar/pilot/) klasöründe inceleyebilirsin.
-
-Final deneyi için [resmî BSDS500 arşivini](https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/BSR/BSR_bsds500.tgz) indirip çıkar. BSR/BSDS500/data/images/test klasörünü göster:
-
 ```powershell
 .\.venv\Scripts\python.exe .\renkli_goruntu.py --bsds-klasoru ".\BSR\BSDS500\data\images\test" --islem 4 --cikti benim_bsds_sonucum
 ```
