@@ -1,0 +1,11 @@
+numpy==2.3.5
+scipy==1.17.0
+scikit-learn==1.8.0
+scikit-image==0.26.0
+pillow==13.0.0
+matplotlib==3.10.8
+imageio==2.38.1
+lazy-loader==0.6
+networkx==3.7
+tifffile==2026.11.8
+

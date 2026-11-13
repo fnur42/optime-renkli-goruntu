@@ -2,7 +2,12 @@
 
 Optimizasyon dersi vize çalışması. Fotoğrafı 8 veya 16 renkle temsil etmek için K-means ile oluşturulan palet yerel aramayla iyileştirilir. İki arama aynı renk değiştirme tekliflerini kullanır; birinde bütün pikseller eşit, diğerinde kenar pikselleri daha ağırlıklıdır.
 
-## Çalıştırma
+## Sürümler
+
+- [MATLAB kodu ve örnek çıktısı](#matlab-çalıştırma)
+- [Python kodu, kurulum ve deney sonuçları](python/README.md)
+
+## MATLAB çalıştırma
 
 MATLAB'da bu klasörü açıp Command Window'a yaz:
 

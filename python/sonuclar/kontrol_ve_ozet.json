@@ -1,0 +1,98 @@
+{
+  "images": 200,
+  "records": 4800,
+  "pilot_records": 96,
+  "elapsed_seconds": 13.99828480899987,
+  "combined": {
+    "kmeans": {
+      "genel": 4.272951527322063,
+      "kenar": 6.094260336099387,
+      "cpu_s": 0.009103358941666648,
+      "kabul_ortalama": 0,
+      "degisen_kosu": 0
+    },
+    "esit_arama": {
+      "genel": 4.27269822137115,
+      "kenar": 6.093689588066757,
+      "cpu_s": 0.016091822521666646,
+      "kabul_ortalama": 0.11583333333333333,
+      "degisen_kosu": 121
+    },
+    "kenar_arama": {
+      "genel": 4.301952270699206,
+      "kenar": 6.0475875177622544,
+      "cpu_s": 0.015983219841666625,
+      "kabul_ortalama": 0.6775,
+      "degisen_kosu": 549
+    },
+    "kenar_kmeans": {
+      "genel": 4.3792310360799105,
+      "kenar": 5.856066594112272,
+      "cpu_s": 0.01130598124166665,
+      "kabul_ortalama": 0,
+      "degisen_kosu": 0
+    }
+  },
+  "primary": {
+    "ortalama": -0.046102070304502425,
+    "yuzde95_bootstrap": [
+      -0.05420465136206427,
+      -0.03831729004657031
+    ],
+    "iyilesen_gorsel": 178,
+    "gorsel_sayisi": 200
+  },
+  "secondary": {
+    "ortalama": 0.02925404932805601,
+    "yuzde95_bootstrap": [
+      0.02434345106006276,
+      0.03469896787581957
+    ],
+    "iyilesen_gorsel": 11,
+    "gorsel_sayisi": 200
+  },
+  "edge_vs_weighted_kmeans": {
+    "ortalama": 0.19152092364998272,
+    "yuzde95_bootstrap": [
+      0.17761484154808574,
+      0.20599205337609905
+    ],
+    "iyilesen_gorsel": 0,
+    "gorsel_sayisi": 200
+  },
+  "example": {
+    "kmeans": {
+      "de00_genel": "4.899350698468503",
+      "de00_kenar": "6.166205549055729",
+      "kabul": "0",
+      "orneklem_kenar_maliyet": "83.4450949404046"
+    },
+    "esit_arama": {
+      "de00_genel": "4.899350698468503",
+      "de00_kenar": "6.166205549055729",
+      "kabul": "0",
+      "orneklem_kenar_maliyet": "83.4450949404046"
+    },
+    "kenar_arama": {
+      "de00_genel": "4.938248206421184",
+      "de00_kenar": "6.146688952060145",
+      "kabul": "1",
+      "orneklem_kenar_maliyet": "82.92651943301075"
+    },
+    "kenar_kmeans": {
+      "de00_genel": "4.919738058985489",
+      "de00_kenar": "6.130397729018219",
+      "kabul": "0",
+      "orneklem_kenar_maliyet": "82.36500941429159"
+    }
+  },
+  "changed_example_palette": [
+    [
+      "#c27e4d",
+      "#c27e51"
+    ]
+  ],
+  "protocol_sha256": "114b96b6037bc21ddc49a3e934b3d149a226515a470cc1a921644350c70b22fb",
+  "script_sha256": "b3b31a801c4e9fd0904036fa1ee0fd3d8d318bfc094607aa9bbb4cc8a6d9cc26",
+  "verification": "All 4800 records finite; color budgets, local-search budgets and objective descent verified. Demo image colors and overall errors recalculated from the PNG files."
+}
