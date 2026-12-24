@@ -1,0 +1,12 @@
+{
+  "veri": "bsds500",
+  "gorsel": 200,
+  "kosu": 9600,
+  "paketler": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-image": "0.26.0",
+    "scikit-learn": "1.8.0",
+    "pillow": "13.0.0"
+  }
+}

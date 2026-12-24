@@ -106,14 +106,21 @@ def kalite(lab, kenar, palet_rgb, palet_lab):
     return float(fark.mean()), float(fark[kenar].mean()), int(np.unique(atama).size), yeni
 
 
-def gorsel_deneyi(gorev):
+def gorsel_deneyi(gorev, *, ek_agirliklar=(), median_cut=False):
     ad, yol, renkler, tohumlar, gorsel_al = gorev
     rgb = goruntu_oku(yol, ad)
     lab = color.rgb2lab(rgb)
     kenar = kenar_bul(lab)
     pix_lab = lab.reshape(-1, 3)
     pix_rgb = rgb.reshape(-1, 3)
+    if gorsel_al and (ek_agirliklar or median_cut):
+        raise ValueError("Genişletilmiş deneyde örnek paneli ayrı hazırlanır.")
+    if len(set(ek_agirliklar)) != len(ek_agirliklar) or any(
+        not 0 < weight <= 1 or weight == KENAR_AGIRLIGI for weight in ek_agirliklar
+    ):
+        raise ValueError("Ek ağırlıklar benzersiz olmalı ve temel ağırlığı tekrar etmemeli.")
     satirlar, ornek = [], None
+    goruntu = Image.fromarray(rgb) if median_cut else None
     for tohum in tohumlar:
         rng = np.random.default_rng(tohum)
         indeks = rng.choice(len(pix_rgb), min(ORNEK_PIKSEL, len(pix_rgb)), replace=False)
@@ -142,7 +149,12 @@ def gorsel_deneyi(gorev):
             teklifler = np.column_stack((teklif_rng.integers(k, size=DENEME),
                                          teklif_rng.integers(len(aday_rgb), size=DENEME)))
             paletler = {"kmeans": (ilk, ilk_sure, [], 0)}
-            for yontem, w in (("esit_arama", esit), ("kenar_arama", agir)):
+            aramalar = {"esit_arama": esit, "kenar_arama": agir}
+            for alpha in ek_agirliklar:
+                aramalar[f"kenar_arama_{alpha:g}"] = (
+                    (1 - alpha) * esit + alpha * sec_kenar / sec_kenar.sum()
+                )
+            for yontem, w in aramalar.items():
                 t = time.process_time()
                 palet, iz, kabul = paleti_iyilestir(ilk, uzaklik, w, teklifler)
                 paletler[yontem] = (palet, ilk_sure + uzaklik_sure + time.process_time() - t, iz, kabul)
@@ -154,8 +166,31 @@ def gorsel_deneyi(gorev):
             son = adaylara_esle(wkm.cluster_centers_, aday_lab)
             paletler["kenar_kmeans"] = (son, ilk_sure + time.process_time() - t, [], 0)
 
+            if median_cut:
+                t = time.process_time()
+                median = goruntu.quantize(colors=k, method=Image.Quantize.MEDIANCUT,
+                                           dither=Image.Dither.NONE)
+                palet_rgb = np.unique(np.asarray(median.convert("RGB")).reshape(-1, 3), axis=0)
+                median_sure = time.process_time() - t
+                if not 1 <= len(palet_rgb) <= k:
+                    raise RuntimeError("Median-cut palet boyutu geçersiz.")
+                palet_lab = color.rgb2lab(palet_rgb.reshape(1, -1, 3)).reshape(-1, 3)
+                genel, kenar_hatasi, kullanilan, _ = kalite(lab, kenar, palet_rgb, palet_lab)
+                sec_uzaklik = cdist(sec_lab, palet_lab, "sqeuclidean").min(axis=1)
+                satirlar.append({
+                    "gorsel": ad, "renk": k, "tohum": tohum, "yontem": "median_cut",
+                    "piksel": len(pix_rgb), "kenar_piksel": int(kenar.sum()),
+                    "ornek_piksel": len(indeks), "aday_renk": "",
+                    "de00_genel": genel, "de00_kenar": kenar_hatasi,
+                    "palet_cpu_s": median_sure, "kullanilan_renk": kullanilan,
+                    "arama_degerlendirmesi": 0, "kabul": 0,
+                    "orneklem_esit_maliyet": float(esit @ sec_uzaklik),
+                    "orneklem_kenar_maliyet": float(agir @ sec_uzaklik),
+                    "palet_rgb": " ".join("#%02x%02x%02x" % tuple(row) for row in palet_rgb),
+                })
+
             resimler, izler, etiketler = {}, {}, {}
-            for yontem in YONTEMLER:
+            for yontem in paletler:
                 palet, sure, iz, kabul = paletler[yontem]
                 assert len(np.unique(palet)) == k
                 genel, kenar_hatasi, kullanilan, yeni = kalite(lab, kenar, aday_rgb[palet], aday_lab[palet])
@@ -313,4 +348,5 @@ if __name__ == "__main__":
     p.add_argument("--islem", type=int, choices=range(1, 9), default=1, metavar="1-8")
     p.add_argument("--cikti", type=Path, default=Path("benim_sonucum"))
     main(p.parse_args())
+
 

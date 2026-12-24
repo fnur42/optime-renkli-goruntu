@@ -1,8 +1,13 @@
 # Optime: renkli görüntüde palet optimizasyonu
 
-Optimizasyon dersi vize çalışması. Fotoğrafı 8 veya 16 renkle temsil etmek için K-means ile oluşturulan palet yerel aramayla iyileştirilir. İki arama aynı renk değiştirme tekliflerini kullanır; birinde bütün pikseller eşit, diğerinde kenar pikselleri daha ağırlıklıdır.
+Renkli görüntüler için palet optimizasyonu. Fotoğrafı 8 veya 16 renkle temsil etmek için K-means ile oluşturulan palet yerel aramayla iyileştirilir. İki arama aynı renk değiştirme tekliflerini kullanır; birinde bütün pikseller eşit, diğerinde kenar pikselleri daha ağırlıklıdır.
 
-## Sürümler
+## Makale ve deneyler
+
+- [Makale taslağı](makale/MAKALE.md)
+- [BSDS500 ve Kodak sonuçları, ham ölçümler ve çalıştırma yönergesi](makale/README.md)
+
+## Başlangıç örnekleri
 
 - [MATLAB kodu ve örnek çıktısı](#matlab-çalıştırma)
 - [Python kodu, kurulum ve deney sonuçları](python/README.md)
@@ -18,7 +23,6 @@ renkli_goruntu_matlab;
 Kod `kahve.png` dosyasını 8 renkle işler; çıktıları `matlab_sonuc` klasörüne yazar. Kendi fotoğrafın için: `renkli_goruntu_matlab('fotograf.jpg', 16);`
 
 - [MATLAB kodu](renkli_goruntu_matlab.m)
-- [Çalıştırma ve vize anlatım notları](README.txt)
 - [İndirilebilir vize paketi](Renkli_Goruntu_MATLAB_Vize.zip)
 - [Örnek sonuç tablosu](ornek_sonuc_8renk/kosular.csv)
 

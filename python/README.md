@@ -44,3 +44,6 @@ DENEY_PLANI.md parametreleri ve birincil karşılaştırmayı kaydeder. Ana dene
 
 Görsel: scikit-image coffee örneği; fotoğraf Rachel Michetti, CC0. Diğer pilot kaynakları ve yöntem kaynakları makale taslağında belirtilmiştir.
 
+## Makale deneyi
+
+BSDS500 ve Kodak üzerinde kenar ağırlığı taraması ve median-cut karşılaştırması için [makale deneyi yönergesini](../makale/README.md) kullan.
