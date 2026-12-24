@@ -1,6 +1,6 @@
 # Makale deneyi
 
-[Makale taslağı](MAKALE.md) · [Ağırlık grafiği](agirlik_dengesi.png)
+[Ağırlık grafiği](agirlik_dengesi.png)
 
 Eski BSDS500 deneyini aynı ayarlarla yeniden çalıştırdık. Ek olarak median-cut paletini, üç yeni kenar ağırlığını ve Kodak kümesini kullandık. BSDS500 ve Kodak sonuçları ayrı CSV'lerde tutulur.
 

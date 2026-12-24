@@ -2,9 +2,8 @@
 
 Renkli görüntüler için palet optimizasyonu. Fotoğrafı 8 veya 16 renkle temsil etmek için K-means ile oluşturulan palet yerel aramayla iyileştirilir. İki arama aynı renk değiştirme tekliflerini kullanır; birinde bütün pikseller eşit, diğerinde kenar pikselleri daha ağırlıklıdır.
 
-## Makale ve deneyler
+## Deneyler
 
-- [Makale taslağı](makale/MAKALE.md)
 - [BSDS500 ve Kodak sonuçları, ham ölçümler ve çalıştırma yönergesi](makale/README.md)
 
 ## Başlangıç örnekleri
